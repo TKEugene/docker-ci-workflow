@@ -1,0 +1,22 @@
+# This repository's own CI: runs the reusable workflow on the example app.
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  example:
+    uses: ./.github/workflows/build-test-publish.yml
+    with:
+      image: example/never-pushed
+      context: example
+      mysql: true
+      env-file: example/ci.env
+      test-command: python -m unittest -v
+      smoke: |
+        200 /
+        200 /healthz
+        200 /db
+        404 /.env
+      push: false
