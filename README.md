@@ -60,6 +60,7 @@ Pull requests run every check but never publish. Pushes to the default branch pu
 | `image` | | Required, e.g. `myname/myapp` |
 | `registry` | `docker.io` | e.g. `ghcr.io` |
 | `context` / `dockerfile` | `.` / `Dockerfile` | |
+| `build-args` | | One `NAME=value` per line. `GIT_SHA` (the full commit) is always passed, so the app can show which build is running |
 | `port` | `8000` | Port the app listens on in the container |
 | `health-path` | `/healthz` | Waited for before checking pages |
 | `env-file` | | CI-only settings file. Never real secrets |

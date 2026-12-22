@@ -33,6 +33,10 @@ on:
       dockerfile:
         type: string
         default: Dockerfile
+      build-args:
+        description: Extra build arguments, one NAME=value per line. GIT_SHA is always passed.
+        type: string
+        default: ""
       port:
         description: Port the app listens on inside the container
         type: number
@@ -101,6 +105,9 @@ jobs:
           file: ${{ inputs.context }}/${{ inputs.dockerfile }}
           load: true
           tags: ${{ env.LOCAL }}
+          build-args: |
+            GIT_SHA=${{ github.sha }}
+            ${{ inputs.build-args }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
